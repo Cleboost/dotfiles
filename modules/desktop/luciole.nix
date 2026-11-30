@@ -1,10 +1,17 @@
-{ inputs, lib, ... }:
-let
-  hosts = [ "tour" "laptop" ];
-  mod = {
-    imports = [ inputs.luciole.nixosModules.default ];
-    programs.luciole.enable = true;
-  };
-in {
-  flake.modules.nixos = lib.genAttrs hosts (_: mod);
+{ inputs, ... }:
+{
+  flake.modules.nixos.default =
+    { config, lib, ... }:
+    let
+      cfg = config.my.desktop.luciole;
+    in
+    {
+      imports = [ inputs.luciole.nixosModules.default ];
+
+      options.my.desktop.luciole.enable = lib.mkEnableOption "Luciole";
+
+      config = lib.mkIf cfg.enable {
+        programs.luciole.enable = true;
+      };
+    };
 }

@@ -1,6 +1,15 @@
-{ lib, ... }: let hosts = [ "tour" "laptop" ]; mod = 
-  { ... }: {
-    hm = { pkgs, ... }: {
+{ ... }:
+{
+  flake.modules.nixos.default =
+    { config, lib, ... }:
+    let
+      cfg = config.my.dev.ide.zed;
+    in
+    {
+      options.my.dev.ide.zed.enable = lib.mkEnableOption "Zed editor";
+
+      config = lib.mkIf cfg.enable {
+        hm = { pkgs, ... }: {
         programs.zed-editor = {
           enable = true;
           extraPackages = with pkgs; [ nixd ];
@@ -172,6 +181,7 @@
           "text/plain" = "dev.zed.Zed.desktop";
           "application/toml" = "dev.zed.Zed.desktop";
         };
+      };
     };
   };
-in { flake.modules.nixos = lib.genAttrs hosts (_: mod); }
+}

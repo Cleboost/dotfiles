@@ -1,6 +1,20 @@
-{ lib, ... }: let hosts = [ "tour" "laptop" ]; mod = 
-  { pkgs, ... }: {
-    programs.fish.enable = true;
+{ ... }:
+{
+  flake.modules.nixos.default =
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
+    let
+      cfg = config.my.terminal.shell;
+    in
+    {
+      options.my.terminal.shell.enable = lib.mkEnableOption "Fish shell & CLI tools (fastfetch, btop, zoxide, yazi, eza, git)";
+
+      config = lib.mkIf cfg.enable {
+        programs.fish.enable = true;
 
     hm = {
       home.packages = with pkgs; [
@@ -106,4 +120,5 @@
       };
     };
   };
-in { flake.modules.nixos = lib.genAttrs hosts (_: mod); }
+};
+}

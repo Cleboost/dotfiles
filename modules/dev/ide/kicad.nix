@@ -1,9 +1,20 @@
-{ lib, ... }:
-let
-  hosts = [ "tour" ];
-  mod = { pkgs, ... }: {
-    hm.home.packages = [ pkgs.kicad ];
-  };
-in {
-  flake.modules.nixos = lib.genAttrs hosts (_: mod);
+{ ... }:
+{
+  flake.modules.nixos.default =
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
+    let
+      cfg = config.my.dev.ide.kicad;
+    in
+    {
+      options.my.dev.ide.kicad.enable = lib.mkEnableOption "KiCad";
+
+      config = lib.mkIf cfg.enable {
+        hm.home.packages = [ pkgs.kicad ];
+      };
+    };
 }

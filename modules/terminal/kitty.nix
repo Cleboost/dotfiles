@@ -1,8 +1,15 @@
-{ lib, ... }:
-let
-  hosts = [ "tour" "laptop" ];
-  mod = { ... }: {
-    hm = {
+{ ... }:
+{
+  flake.modules.nixos.default =
+    { config, lib, ... }:
+    let
+      cfg = config.my.terminal.kitty;
+    in
+    {
+      options.my.terminal.kitty.enable = lib.mkEnableOption "Kitty terminal";
+
+      config = lib.mkIf cfg.enable {
+        hm = {
       programs.kitty = {
         enable = true;
 
@@ -38,10 +45,9 @@ let
         '';
       };
 
-      xdg.configFile."kitty/search.py".source = ./kitty/search.py;
-      xdg.configFile."kitty/scroll_mark.py".source = ./kitty/scroll_mark.py;
+        xdg.configFile."kitty/search.py".source = ./kitty/search.py;
+        xdg.configFile."kitty/scroll_mark.py".source = ./kitty/scroll_mark.py;
+      };
     };
   };
-in {
-  flake.modules.nixos = lib.genAttrs hosts (_: mod);
 }

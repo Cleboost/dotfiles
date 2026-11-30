@@ -1,14 +1,25 @@
-{ lib, ... }:
-let
-  hosts = [ "tour" "laptop" ];
-  mod = { pkgs, ... }: {
-    programs.nix-ld.enable = true;
+{ ... }:
+{
+  flake.modules.nixos.default =
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
+    let
+      cfg = config.my.dev.rust;
+    in
+    {
+      options.my.dev.rust.enable = lib.mkEnableOption "Rust toolchain (rustup, just, nix-ld)";
 
-    hm.home.packages = with pkgs; [
-      rustup
-      just
-    ];
-  };
-in {
-  flake.modules.nixos = lib.genAttrs hosts (_: mod);
+      config = lib.mkIf cfg.enable {
+        programs.nix-ld.enable = true;
+
+        hm.home.packages = with pkgs; [
+          rustup
+          just
+        ];
+      };
+    };
 }

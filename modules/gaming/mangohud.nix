@@ -1,9 +1,20 @@
-{ lib, ... }:
-let
-  hosts = [ "tour" "laptop" ];
-  mod = { pkgs, ... }: {
-    hm.home.packages = [ pkgs.mangohud ];
-  };
-in {
-  flake.modules.nixos = lib.genAttrs hosts (_: mod);
+{ ... }:
+{
+  flake.modules.nixos.default =
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
+    let
+      cfg = config.my.gaming.mangohud;
+    in
+    {
+      options.my.gaming.mangohud.enable = lib.mkEnableOption "MangoHud";
+
+      config = lib.mkIf cfg.enable {
+        hm.home.packages = [ pkgs.mangohud ];
+      };
+    };
 }

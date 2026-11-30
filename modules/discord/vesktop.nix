@@ -1,9 +1,20 @@
-{ lib, ... }:
-let
-  hosts = [ "tour" ];
-  mod = { pkgs, ... }: {
-    hm.home.packages = [ pkgs.vesktop ];
-  };
-in {
-  flake.modules.nixos = lib.genAttrs hosts (_: mod);
+{ ... }:
+{
+  flake.modules.nixos.default =
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
+    let
+      cfg = config.my.apps.vesktop;
+    in
+    {
+      options.my.apps.vesktop.enable = lib.mkEnableOption "Vesktop";
+
+      config = lib.mkIf cfg.enable {
+        hm.home.packages = [ pkgs.vesktop ];
+      };
+    };
 }

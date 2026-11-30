@@ -1,9 +1,20 @@
-{ lib, ... }:
-let
-  hosts = [ "tour" "laptop" ];
-  mod = { pkgs, ... }: {
-    hm.home.packages = [ pkgs.spotify ];
-  };
-in {
-  flake.modules.nixos = lib.genAttrs hosts (_: mod);
+{ ... }:
+{
+  flake.modules.nixos.default =
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
+    let
+      cfg = config.my.apps.spotify;
+    in
+    {
+      options.my.apps.spotify.enable = lib.mkEnableOption "Spotify";
+
+      config = lib.mkIf cfg.enable {
+        hm.home.packages = [ pkgs.spotify ];
+      };
+    };
 }

@@ -1,5 +1,26 @@
-{ lib, ... }: let hosts = [ "tour" "laptop" ]; mod = 
-  { lib, username, ... }: {
+{ ... }:
+{
+  flake.modules.nixos.default =
+    {
+      config,
+      lib,
+      username,
+      ...
+    }:
+    let
+      cfg = config.my.desktop.noctalia;
+    in
+    {
+      options.my.desktop.noctalia = {
+        enable = lib.mkEnableOption "Noctalia shell & greeter";
+        profile = lib.mkOption {
+          type = lib.types.nullOr (lib.types.enum [ "tour" "laptop" ]);
+          default = null;
+          description = "Noctalia host profile";
+        };
+      };
+
+      config = lib.mkIf cfg.enable {
     programs.noctalia = {
       enable = true;
       recommendedServices.enable = true;
@@ -370,5 +391,6 @@
           };
         };
       };
+    };
   };
-in { flake.modules.nixos = lib.genAttrs hosts (_: mod); }
+}

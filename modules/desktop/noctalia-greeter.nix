@@ -1,9 +1,13 @@
-{ inputs, lib, ... }:
-let
-  hosts = [ "tour" "laptop" ];
-  mod = {
-    imports = [ inputs.noctalia-greeter.nixosModules.default ];
-  };
-in {
-  flake.modules.nixos = lib.genAttrs hosts (_: mod);
+{ inputs, ... }:
+{
+  flake.modules.nixos.default =
+    { config, lib, ... }:
+    let
+      cfg = config.my.desktop.noctalia-greeter;
+    in
+    {
+      imports = [ inputs.noctalia-greeter.nixosModules.default ];
+
+      options.my.desktop.noctalia-greeter.enable = lib.mkEnableOption "Noctalia greeter";
+    };
 }

@@ -1,6 +1,15 @@
-{ lib, ... }: let hosts = [ "tour" "laptop" ]; mod = 
-  { ... }: {
-    hm = {
+{ ... }:
+{
+  flake.modules.nixos.default =
+    { config, lib, ... }:
+    let
+      cfg = config.my.terminal.starship;
+    in
+    {
+      options.my.terminal.starship.enable = lib.mkEnableOption "Starship prompt";
+
+      config = lib.mkIf cfg.enable {
+        hm = {
         programs.starship = {
           enable = true;
           enableFishIntegration = true;
@@ -104,6 +113,7 @@
             };
           };
         };
+      };
     };
   };
-in { flake.modules.nixos = lib.genAttrs hosts (_: mod); }
+}

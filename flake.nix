@@ -102,6 +102,7 @@
             ./hosts/${hostName}
             homeManagerInput.nixosModules.home-manager
             config.flake.modules.nixos.core
+            config.flake.modules.nixos.default
             (nixpkgsInput.lib.mkAliasOptionModule [ "hm" ] [ "home-manager" "users" username ])
             {
               nixpkgs.config.allowUnfree = true;

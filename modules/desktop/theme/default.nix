@@ -1,9 +1,15 @@
-{ lib, ... }:
-let
-  hosts = [ "tour" "laptop" ];
-  mod = { ... }: {
-    hm.imports = [ ./_files ];
-  };
-in {
-  flake.modules.nixos = lib.genAttrs hosts (_: mod);
+{ ... }:
+{
+  flake.modules.nixos.default =
+    { config, lib, ... }:
+    let
+      cfg = config.my.desktop.theme;
+    in
+    {
+      options.my.desktop.theme.enable = lib.mkEnableOption "Desktop theme, cursors, Qt & wallpapers";
+
+      config = lib.mkIf cfg.enable {
+        hm.imports = [ ./_files ];
+      };
+    };
 }

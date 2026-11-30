@@ -1,19 +1,30 @@
-{ lib, ... }:
-let
-  hosts = [ "tour" "laptop" ];
-  mod = { pkgs, ... }: {
-    hm.home.packages = with pkgs; [
-      # C/C++ (fournit `cc` pour Cargo/Rust)
-      gcc
-      gnumake
-      pkg-config
-      openssl.dev
+{ ... }:
+{
+  flake.modules.nixos.default =
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
+    let
+      cfg = config.my.dev.tools;
+    in
+    {
+      options.my.dev.tools.enable = lib.mkEnableOption "Core dev tools (gcc, gnumake, pkg-config, nixd)";
 
-      # Nix
-      nixd
-      nix-update
-    ];
-  };
-in {
-  flake.modules.nixos = lib.genAttrs hosts (_: mod);
+      config = lib.mkIf cfg.enable {
+        hm.home.packages = with pkgs; [
+          # C/C++ (fournit `cc` pour Cargo/Rust)
+          gcc
+          gnumake
+          pkg-config
+          openssl.dev
+
+          # Nix
+          nixd
+          nix-update
+        ];
+      };
+    };
 }

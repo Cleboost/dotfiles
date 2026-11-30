@@ -1,12 +1,9 @@
 # Laptop — hardware and system only.
-{ m, mod, ... }:
+{ ... }:
 
 {
   imports = [
     ./hardware-configuration.nix
-    mod.hardware.cpu-amd
-    mod.hardware.nvidia-hybrid
-    m.laptop
   ];
 
 
@@ -20,4 +17,61 @@
   ];
 
   hardware.flipperzero.enable = true;
+
+  my = {
+    apps = {
+      bitwarden.enable = true;
+      blender.enable = true;
+      blockbench.enable = true;
+      chrome.enable = true;
+      discord.enable = true;
+      media.enable = true;
+      qbittorrent.enable = true;
+      rquickshare.enable = true;
+      spotify.enable = true;
+    };
+    gaming = {
+      mangohud.enable = true;
+      steam.enable = true;
+      tools.enable = true;
+    };
+    dev = {
+      ia.enable = true;
+      js.enable = true;
+      platformio.enable = true;
+      rust.enable = true;
+      tools.enable = true;
+      ide = {
+        idea.enable = true;
+        zed.enable = true;
+      };
+    };
+    desktop = {
+      hyprland.enable = true;
+      keyring.enable = true;
+      luciole.enable = true;
+      nautilus.enable = true;
+      noctalia = {
+        enable = true;
+        profile = "laptop";
+      };
+      noctalia-greeter.enable = true;
+      session.enable = true;
+      theme.enable = true;
+      wireplumber.enable = true;
+    };
+    hardware = {
+      cpu-amd.enable = true;
+      nvidia-hybrid.enable = true;
+    };
+    services = {
+      docker.enable = true;
+      ssh.enable = true;
+    };
+    terminal = {
+      kitty.enable = true;
+      shell.enable = true;
+      starship.enable = true;
+    };
+  };
 }
