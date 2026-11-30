@@ -116,6 +116,7 @@
                 useUserPackages = true;
                 backupFileExtension = "backup";
                 overwriteBackup = true;
+                sharedModules = [ "${inputs.hm-pr-zapfast}/modules/programs/zapfast.nix" ];
                 extraSpecialArgs = { inherit inputs hostName username; };
               };
             }

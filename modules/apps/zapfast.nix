@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ ... }:
 {
   flake.modules.nixos.default =
     { config, lib, ... }:
@@ -8,10 +8,8 @@
     {
       options.my.apps.zapfast.enable = lib.mkEnableOption "ZapFast";
 
-      config = {
-        hm.imports = [ "${inputs.hm-pr-zapfast}/modules/programs/zapfast.nix" ];
-
-        hm.programs.zapfast = lib.mkIf cfg.enable {
+      config = lib.mkIf cfg.enable {
+        hm.programs.zapfast = {
           enable = true;
           # ZapFast settings.json — https://zapfast.rocks/settings-and-files/
           # Runtime state (last_chat, recent_emoji, window geometry in dev builds) is reset
