@@ -30,6 +30,7 @@
       rquickshare.enable = true;
       rustmius.enable = true;
       spotify.enable = true;
+      zapfast.enable = true;
     };
     gaming = {
       mangohud.enable = true;

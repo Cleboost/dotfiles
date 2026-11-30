@@ -34,6 +34,7 @@
       rustmius.enable = true;
       spotify.enable = true;
       vesktop.enable = true;
+      zapfast.enable = true;
     };
     gaming = {
       mangohud.enable = true;
