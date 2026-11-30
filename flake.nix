@@ -62,6 +62,10 @@
     nixpkgs-rustdesk-pr = {
       url = "github:telometto/nixpkgs/86fb8aca9dcd694480c58b087dc73f8b1ed5d38b";
     };
+
+    rustmius = {
+      url = "github:Cleboost/Rustmius/cachix";
+    };
   };
 
   outputs =

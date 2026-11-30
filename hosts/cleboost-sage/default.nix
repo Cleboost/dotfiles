@@ -28,6 +28,7 @@
       media.enable = true;
       qbittorrent.enable = true;
       rquickshare.enable = true;
+      rustmius.enable = true;
       spotify.enable = true;
     };
     gaming = {

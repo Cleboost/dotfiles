@@ -349,6 +349,22 @@
         "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
       }
     },
+    "nixpkgs_5": {
+      "locked": {
+        "lastModified": 1795234589,
+        "narHash": "sha256-f/VVvxf5RsQgWVhUtefoca5ktVg0DA2bnkMOcmSnozo=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "2786a2a72088ecf32aea5b3ec52099e6a7cff78f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "noctalia": {
       "inputs": {
         "nixpkgs": "nixpkgs_3"
@@ -404,7 +420,27 @@
         "nixpkgs-rustdesk-pr": "nixpkgs-rustdesk-pr",
         "nixpkgs-stable": "nixpkgs-stable",
         "noctalia": "noctalia",
-        "noctalia-greeter": "noctalia-greeter"
+        "noctalia-greeter": "noctalia-greeter",
+        "rustmius": "rustmius"
+      }
+    },
+    "rustmius": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_5"
+      },
+      "locked": {
+        "lastModified": 1795807313,
+        "narHash": "sha256-nQPecqcUulZCk2Ma+FBGR57shDPAkFl9Bzkc/WuvbK4=",
+        "owner": "Cleboost",
+        "repo": "Rustmius",
+        "rev": "4226afc76e8692c74eec104825365af63155084a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Cleboost",
+        "ref": "cachix",
+        "repo": "Rustmius",
+        "type": "github"
       }
     },
     "systems": {
