@@ -101,7 +101,7 @@
         hostName:
         nixpkgsInput.lib.nixosSystem {
           system = "x86_64-linux";
-          specialArgs = { inherit inputs hostName username; m = config.flake.modules.nixos; mod = config.flake.mod; };
+          specialArgs = { inherit inputs hostName username; };
           modules = [
             ./hosts/${hostName}
             homeManagerInput.nixosModules.home-manager
@@ -130,7 +130,12 @@
       };
     in
     {
-      imports = [ (import-tree ./modules) ];
+      imports = [
+        inputs.flake-parts.flakeModules.modules
+        (import-tree ./modules)
+      ];
+
+      systems = [ "x86_64-linux" ];
 
       flake = {
         nixosConfigurations = nixpkgs.lib.genAttrs desktopHosts mkDesktopHost;
