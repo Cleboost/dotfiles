@@ -6,7 +6,6 @@ One repo, three folders. Desktops/laptops on **nixos-unstable**, production VPS 
 | --- | --- | --- |
 | **cleboost-sage** | unstable | Laptop (AMD + NVIDIA PRIME, ASUS fans, Flipper, …) |
 | **cleboost-brain** | unstable | Desktop (Ryzen 5950X, Titan X Pascal) |
-| **vps-assosite** | 26.05 stable | Production VPS (Docker, Dokploy) |
 
 ## Layout
 
