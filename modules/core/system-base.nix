@@ -25,6 +25,7 @@
       boot.loader.efi.canTouchEfiVariables = lib.mkDefault true;
       boot.kernelPackages = pkgs.linuxPackages_xanmod_latest;
       boot.tmp.cleanOnBoot = true;
+      zramSwap.enable = true;
       boot.kernel.sysctl = {
         "vm.swappiness" = 180;
         "net.core.default_qdisc" = "fq";
