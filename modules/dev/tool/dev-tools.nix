@@ -24,6 +24,7 @@
           # Nix
           nixd
           nix-update
+          nixpkgs-review
         ];
       };
     };
