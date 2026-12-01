@@ -20,6 +20,9 @@ let
     ${manageWorkspacesLine}
     end)
 
+    pcall(require, "autostart.discord")
+    pcall(require, "autostart.spotify")
+
     local ok, groups = pcall(require, "autostart._groups")
     if ok and type(groups) == "table" then
         for _, group in ipairs(groups) do
