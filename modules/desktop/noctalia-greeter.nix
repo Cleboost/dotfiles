@@ -1,10 +1,7 @@
 { inputs, ... }:
 {
   flake.modules.nixos.default =
-    { config, lib, ... }:
-    let
-      cfg = config.my.desktop.noctalia-greeter;
-    in
+    { lib, ... }:
     {
       imports = [ inputs.noctalia-greeter.nixosModules.default ];
 
