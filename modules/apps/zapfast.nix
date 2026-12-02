@@ -11,9 +11,6 @@
       config = lib.mkIf cfg.enable {
         hm.programs.zapfast = {
           enable = true;
-          # ZapFast settings.json — https://zapfast.rocks/settings-and-files/
-          # Runtime state (last_chat, recent_emoji, window geometry in dev builds) is reset
-          # on home-manager switch; ZapFast rewrites those while you use the app.
           settings = {
             version = 1;
 
@@ -38,7 +35,7 @@
             pause_other_media = true;
             save_contacts_to_phone = true;
 
-            # Runtime — ZapFast updates these; null/empty defaults after each switch.
+            # Runtime
             last_chat = null;
             show_shortcut_hints = true;
             recent_emoji = [ ];
@@ -47,7 +44,7 @@
             giphy_key = "";
 
             # Policy
-            keep_running_in_background = false;
+            keep_running_in_background = true;
 
             # Notifications
             notifications = true;
