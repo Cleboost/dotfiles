@@ -41,7 +41,7 @@
     };
 
     luciole = {
-      url = "github:noctalia-dev/luciole";
+      url = "github:noctalia-dev/luciole/cachix";
     };
 
     chatgpt-desktop = {
