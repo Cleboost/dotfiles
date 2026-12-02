@@ -64,6 +64,10 @@
             app_lock_after = "fifteen_minutes";
           };
         };
+
+        hm.wayland.windowManager.hyprland.settings.exec-once = [
+          "${lib.getExe config.hm.programs.zapfast.package} --start-hidden"
+        ];
       };
     };
 }
