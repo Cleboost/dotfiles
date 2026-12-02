@@ -52,7 +52,6 @@
       hyprland.enable = true;
       keyring.enable = true;
       luciole.enable = true;
-      nautilus.enable = true;
       noctalia = {
         enable = true;
         profile = "laptop";
