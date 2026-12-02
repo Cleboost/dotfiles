@@ -23,8 +23,7 @@
           {
             home.packages = [ pkgs.qbittorrent ];
 
-            xdg.configFile."qBittorrent/themes/catppuccin-mocha.qbtheme".source =
-              ./catppuccin-mocha.qbtheme;
+            xdg.configFile."qBittorrent/themes/catppuccin-mocha.qbtheme".source = ./catppuccin-mocha.qbtheme;
 
             home.activation.qbittorrentTheme = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
               conf="${config.xdg.configHome}/qBittorrent/qBittorrent.conf"

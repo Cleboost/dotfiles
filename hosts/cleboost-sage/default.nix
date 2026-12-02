@@ -6,7 +6,6 @@
     ./hardware-configuration.nix
   ];
 
-
   networking.hostName = "cleboost-sage";
   networking.firewall.trustedInterfaces = [ "wlp3s0" ];
 

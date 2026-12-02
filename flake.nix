@@ -87,72 +87,70 @@
       let
         username = "cleboost";
 
-      desktopHosts = [
-        "cleboost-sage"
-        "cleboost-brain"
-      ];
-
-      mkHost =
-        {
-          nixpkgsInput ? nixpkgs,
-          homeManagerInput ? home-manager,
-          extraModules ? [ ],
-        }:
-        hostName:
-        nixpkgsInput.lib.nixosSystem {
-          system = "x86_64-linux";
-          specialArgs = { inherit inputs hostName username; };
-          modules = [
-            ./hosts/${hostName}
-            homeManagerInput.nixosModules.home-manager
-            config.flake.modules.nixos.core
-            config.flake.modules.nixos.default
-            (nixpkgsInput.lib.mkAliasOptionModule [ "hm" ] [ "home-manager" "users" username ])
-            {
-              nixpkgs.config.allowUnfree = true;
-
-              home-manager = {
-                useGlobalPkgs = true;
-                useUserPackages = true;
-                backupFileExtension = "backup";
-                overwriteBackup = true;
-                sharedModules = [ "${inputs.hm-pr-zapfast}/modules/programs/zapfast.nix" ];
-                extraSpecialArgs = { inherit inputs hostName username; };
-              };
-            }
-          ]
-          ++ extraModules;
-        };
-
-      mkDesktopHost = mkHost {
-        extraModules = [
-          noctalia.nixosModules.default
+        desktopHosts = [
+          "cleboost-sage"
+          "cleboost-brain"
         ];
-      };
-    in
-    {
-      imports = [
-        inputs.flake-parts.flakeModules.modules
-        (import-tree ./modules)
-      ];
 
-      systems = [ "x86_64-linux" ];
+        mkHost =
+          {
+            nixpkgsInput ? nixpkgs,
+            homeManagerInput ? home-manager,
+            extraModules ? [ ],
+          }:
+          hostName:
+          nixpkgsInput.lib.nixosSystem {
+            system = "x86_64-linux";
+            specialArgs = { inherit inputs hostName username; };
+            modules = [
+              ./hosts/${hostName}
+              homeManagerInput.nixosModules.home-manager
+              config.flake.modules.nixos.core
+              config.flake.modules.nixos.default
+              (nixpkgsInput.lib.mkAliasOptionModule [ "hm" ] [ "home-manager" "users" username ])
+              {
+                nixpkgs.config.allowUnfree = true;
 
-      flake = {
-        nixosConfigurations = nixpkgs.lib.genAttrs desktopHosts mkDesktopHost;
+                home-manager = {
+                  useGlobalPkgs = true;
+                  useUserPackages = true;
+                  backupFileExtension = "backup";
+                  overwriteBackup = true;
+                  sharedModules = [ "${inputs.hm-pr-zapfast}/modules/programs/zapfast.nix" ];
+                  extraSpecialArgs = { inherit inputs hostName username; };
+                };
+              }
+            ]
+            ++ extraModules;
+          };
 
-        packages.x86_64-linux = {
-          codex-chatgpt-web =
-            nixpkgs.legacyPackages.x86_64-linux.callPackage ./pkgs/codex-chatgpt-web.nix
-              { };
-          antigravity-cli =
-            nixpkgs.legacyPackages.x86_64-linux.callPackage ./pkgs/antigravity-cli.nix
-              { };
-          rakazo = nixpkgs.legacyPackages.x86_64-linux.callPackage ./pkgs/rakazo.nix { };
+        mkDesktopHost = mkHost {
+          extraModules = [
+            noctalia.nixosModules.default
+          ];
         };
+      in
+      {
+        imports = [
+          inputs.flake-parts.flakeModules.modules
+          (import-tree ./modules)
+        ];
 
-        formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt;
-      };
-    }
+        systems = [ "x86_64-linux" ];
+
+        flake = {
+          nixosConfigurations = nixpkgs.lib.genAttrs desktopHosts mkDesktopHost;
+
+          packages.x86_64-linux = {
+            codex-chatgpt-web =
+              nixpkgs.legacyPackages.x86_64-linux.callPackage ./pkgs/codex-chatgpt-web.nix
+                { };
+            antigravity-cli = nixpkgs.legacyPackages.x86_64-linux.callPackage ./pkgs/antigravity-cli.nix { };
+            rakazo = nixpkgs.legacyPackages.x86_64-linux.callPackage ./pkgs/rakazo.nix { };
+          };
+
+          formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt;
+        };
+      }
     );
 }

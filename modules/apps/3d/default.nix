@@ -18,8 +18,7 @@
 
       config = {
         hm.home.packages =
-          lib.optional cfg.blockbench.enable pkgs.blockbench
-          ++ lib.optional cfg.blender.enable pkgs.blender;
+          lib.optional cfg.blockbench.enable pkgs.blockbench ++ lib.optional cfg.blender.enable pkgs.blender;
       };
     };
 }
