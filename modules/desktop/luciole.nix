@@ -12,6 +12,7 @@
 
       config = lib.mkIf cfg.enable {
         programs.luciole.enable = true;
+        services.gvfs.enable = true;
       };
     };
 }
