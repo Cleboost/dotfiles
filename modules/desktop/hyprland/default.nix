@@ -1,5 +1,4 @@
-{ ... }:
-{
+_: {
   flake.modules.nixos.default =
     { config, lib, ... }:
     let

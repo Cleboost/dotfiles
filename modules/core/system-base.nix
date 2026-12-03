@@ -1,4 +1,4 @@
-{ ... }: {
+_: {
   flake.modules.nixos.core =
     {
       lib,
@@ -21,20 +21,22 @@
       };
       security.sudo.wheelNeedsPassword = false;
 
-      boot.loader.systemd-boot.enable = lib.mkDefault true;
-      boot.loader.efi.canTouchEfiVariables = lib.mkDefault true;
-      boot.kernelPackages = pkgs.linuxPackages_xanmod_latest;
-      boot.tmp.cleanOnBoot = true;
-      zramSwap.enable = true;
-      boot.kernel.sysctl = {
-        "vm.swappiness" = 180;
-        "net.core.default_qdisc" = "fq";
-        "net.ipv4.tcp_congestion_control" = "bbr";
-        "net.ipv4.tcp_fastopen" = 3;
-        "vm.watermark_boost_factor" = 0;
-        "vm.watermark_scale_factor" = 125;
-        "vm.max_map_count" = 2147483642;
+      boot = {
+        loader.systemd-boot.enable = lib.mkDefault true;
+        loader.efi.canTouchEfiVariables = lib.mkDefault true;
+        kernelPackages = pkgs.linuxPackages_xanmod_latest;
+        tmp.cleanOnBoot = true;
+        kernel.sysctl = {
+          "vm.swappiness" = 180;
+          "net.core.default_qdisc" = "fq";
+          "net.ipv4.tcp_congestion_control" = "bbr";
+          "net.ipv4.tcp_fastopen" = 3;
+          "vm.watermark_boost_factor" = 0;
+          "vm.watermark_scale_factor" = 125;
+          "vm.max_map_count" = 2147483642;
+        };
       };
+      zramSwap.enable = true;
 
       time.timeZone = "Europe/Paris";
       i18n.defaultLocale = "fr_FR.UTF-8";

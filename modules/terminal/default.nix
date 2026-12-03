@@ -1,5 +1,4 @@
-{ ... }:
-{
+_: {
   flake.modules.nixos.default =
     {
       config,
@@ -18,17 +17,21 @@
         programs.fish.enable = true;
 
         hm = {
-          home.packages = with pkgs; [
-            fastfetch
-          ];
+          home = {
+            packages = with pkgs; [
+              fastfetch
+            ];
 
-          home.file.".local/bin/fastfetch-random" = {
-            source = ./fastfetch/scripts/fastfetch-random;
-            executable = true;
-          };
-          home.file.".local/bin/fastfetch-update-cache" = {
-            source = ./fastfetch/scripts/fastfetch-update-cache;
-            executable = true;
+            file = {
+              ".local/bin/fastfetch-random" = {
+                source = ./fastfetch/scripts/fastfetch-random;
+                executable = true;
+              };
+              ".local/bin/fastfetch-update-cache" = {
+                source = ./fastfetch/scripts/fastfetch-update-cache;
+                executable = true;
+              };
+            };
           };
 
           xdg.configFile."fastfetch/config.jsonc".source = ./fastfetch/assets/config.jsonc;

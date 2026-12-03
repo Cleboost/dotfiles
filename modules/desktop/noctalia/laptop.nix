@@ -1,4 +1,4 @@
-{ ... }: {
+_: {
   flake.modules.nixos.default =
     { config, lib, ... }:
     lib.mkIf (config.my.desktop.noctalia.enable && config.my.desktop.noctalia.profile == "laptop") {

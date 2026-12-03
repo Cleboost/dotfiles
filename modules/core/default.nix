@@ -1,5 +1,5 @@
-{ ... }: {
-  flake.modules.nixos.core = { ... }: {
+_: {
+  flake.modules.nixos.core = _: {
     nix.settings = {
       experimental-features = [
         "nix-command"
