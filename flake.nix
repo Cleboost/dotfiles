@@ -45,11 +45,6 @@
       url = "github:noctalia-dev/luciole/cachix";
     };
 
-    chatgpt-desktop = {
-      url = "github:ilysenko/codex-desktop-linux";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     grok-bot = {
       url = "github:jordangarrison/grok-bot-flake";
       inputs.nixpkgs.follows = "nixpkgs";
