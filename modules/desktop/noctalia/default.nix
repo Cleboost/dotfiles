@@ -132,17 +132,17 @@ _: {
                   community_palette = "ADW";
                   wallpaper_scheme = "m3-content";
                   templates = {
-                    builtin_ids = [
-                      "btop"
-                      "gtk3"
-                      "gtk4"
-                      "hyprland"
-                      "kitty"
-                      "qt"
-                      "starship"
-                      "umbriel"
-                      "luciole"
-                    ];
+                    builtin_ids =
+                      [ "btop" ]
+                      ++ lib.optionals config.my.desktop.theme.enable [
+                        "gtk3"
+                        "gtk4"
+                        "qt"
+                      ]
+                      ++ lib.optionals config.my.desktop.hyprland.enable [ "hyprland" ]
+                      ++ lib.optionals config.my.terminal.kitty.enable [ "kitty" ]
+                      ++ lib.optionals config.my.terminal.starship.enable [ "starship" ]
+                      ++ lib.optionals config.my.desktop.luciole.enable [ "luciole" ];
                     community_ids = [ ];
                   };
                 };
