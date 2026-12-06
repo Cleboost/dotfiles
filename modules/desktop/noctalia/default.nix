@@ -8,7 +8,7 @@ _: {
     }:
     let
       cfg = config.my.desktop.noctalia;
-      my = config.my;
+      inherit (config) my;
     in
     {
       options.my.desktop.noctalia = {
@@ -133,17 +133,18 @@ _: {
                   community_palette = "ADW";
                   wallpaper_scheme = "m3-content";
                   templates = {
-                    builtin_ids =
-                      [ "btop" ]
-                      ++ lib.optionals my.desktop.theme.enable [
-                        "gtk3"
-                        "gtk4"
-                        "qt"
-                      ]
-                      ++ lib.optionals my.desktop.hyprland.enable [ "hyprland" ]
-                      ++ lib.optionals my.terminal.kitty.enable [ "kitty" ]
-                      ++ lib.optionals my.terminal.starship.enable [ "starship" ]
-                      ++ lib.optionals my.desktop.luciole.enable [ "luciole" ];
+                    builtin_ids = [
+                      "btop"
+                    ]
+                    ++ lib.optionals my.desktop.theme.enable [
+                      "gtk3"
+                      "gtk4"
+                      "qt"
+                    ]
+                    ++ lib.optionals my.desktop.hyprland.enable [ "hyprland" ]
+                    ++ lib.optionals my.terminal.kitty.enable [ "kitty" ]
+                    ++ lib.optionals my.terminal.starship.enable [ "starship" ]
+                    ++ lib.optionals my.desktop.luciole.enable [ "luciole" ];
                     community_ids = [ ];
                   };
                 };
