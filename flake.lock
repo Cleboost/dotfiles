@@ -213,11 +213,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796536751,
-        "narHash": "sha256-jfixuFodZgigwPFiQwoC/Gca4my8D6ph1jOxz8mYVq0=",
+        "lastModified": 1796568489,
+        "narHash": "sha256-VXW5IxwL8vK748VCqZnlLzfVN6/McdZfIsAzXqrbIMU=",
         "owner": "noctalia-dev",
         "repo": "luciole",
-        "rev": "20b98243c6f413a4cce365be2be2cb3ca0ee2447",
+        "rev": "816e6c0e5998f6989dc5ab16f7e43efc22a4ce0e",
         "type": "github"
       },
       "original": {
@@ -273,6 +273,22 @@
       "original": {
         "owner": "nix-community",
         "repo": "nixpkgs.lib",
+        "type": "github"
+      }
+    },
+    "nixpkgs-master": {
+      "locked": {
+        "lastModified": 1796572087,
+        "narHash": "sha256-8DjxOhWMb89i2qqwZ9K3IaXgkx5RHQlEesXihUDy1YI=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "77cc51a0e3dc7ee60498c2348d9d06949972a439",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "master",
+        "repo": "nixpkgs",
         "type": "github"
       }
     },
@@ -371,11 +387,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1796536758,
-        "narHash": "sha256-y0WaARn03iNyLuxjrDSyixG9W5gd39X5zZnbPSSCtY4=",
+        "lastModified": 1796568299,
+        "narHash": "sha256-vbiPxBgnVHbO1m8eUqWKAdBhC3e0k5zouALEOhzAE0A=",
         "owner": "noctalia-dev",
         "repo": "noctalia",
-        "rev": "b27a87ee491c0fb660bb8b4ffaf8d44f6a6832b9",
+        "rev": "bd4a9546821410f60c5f6da726ea9c3c01fce126",
         "type": "github"
       },
       "original": {
@@ -390,11 +406,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1796536750,
-        "narHash": "sha256-otVK6kiSawsgqk1JiCY6UuOtCVLUCxa2dDeMVRff0xU=",
+        "lastModified": 1796551294,
+        "narHash": "sha256-E4dgS/Q3O0EX//cCUDRm9xRbTV59WlsHkIrh8eBmiJg=",
         "owner": "noctalia-dev",
         "repo": "noctalia-greeter",
-        "rev": "25b4695f853d9b9d177b4c5d3430477f1b6c29c6",
+        "rev": "1938e4928e159ee3b7bcb7781df55386322b1252",
         "type": "github"
       },
       "original": {
@@ -418,6 +434,7 @@
         "luciole": "luciole",
         "nix-dokploy": "nix-dokploy",
         "nixpkgs": "nixpkgs_2",
+        "nixpkgs-master": "nixpkgs-master",
         "nixpkgs-rustdesk-pr": "nixpkgs-rustdesk-pr",
         "nixpkgs-stable": "nixpkgs-stable",
         "noctalia": "noctalia",

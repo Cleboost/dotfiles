@@ -1,4 +1,5 @@
-_: {
+{ inputs, ... }:
+{
   flake.modules.nixos.default =
     {
       config,
@@ -19,10 +20,16 @@ _: {
             pkgs,
             ...
           }:
+          let
+            pkgsMaster = import inputs.nixpkgs-master {
+              system = pkgs.stdenv.hostPlatform.system;
+              config.allowUnfree = true;
+            };
+          in
           {
             home.packages = with pkgs; [
               (callPackage ../../../pkgs/antigravity-cli.nix { inherit antigravity-cli; })
-              antigravity-hub
+              pkgsMaster.antigravity-hub
             ];
 
             home.activation.antigravityCliSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
