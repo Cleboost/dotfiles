@@ -8,6 +8,7 @@ _: {
     }:
     let
       cfg = config.my.desktop.noctalia;
+      my = config.my;
     in
     {
       options.my.desktop.noctalia = {
@@ -134,15 +135,15 @@ _: {
                   templates = {
                     builtin_ids =
                       [ "btop" ]
-                      ++ lib.optionals config.my.desktop.theme.enable [
+                      ++ lib.optionals my.desktop.theme.enable [
                         "gtk3"
                         "gtk4"
                         "qt"
                       ]
-                      ++ lib.optionals config.my.desktop.hyprland.enable [ "hyprland" ]
-                      ++ lib.optionals config.my.terminal.kitty.enable [ "kitty" ]
-                      ++ lib.optionals config.my.terminal.starship.enable [ "starship" ]
-                      ++ lib.optionals config.my.desktop.luciole.enable [ "luciole" ];
+                      ++ lib.optionals my.desktop.hyprland.enable [ "hyprland" ]
+                      ++ lib.optionals my.terminal.kitty.enable [ "kitty" ]
+                      ++ lib.optionals my.terminal.starship.enable [ "starship" ]
+                      ++ lib.optionals my.desktop.luciole.enable [ "luciole" ];
                     community_ids = [ ];
                   };
                 };
