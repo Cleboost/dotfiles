@@ -25,7 +25,7 @@ pkgs.writeShellScriptBin "gpu-fan" ''
     }
 
     allow_root_x() {
-      ${pkgs.xorg.xhost}/bin/xhost si:localuser:root >/dev/null 2>&1 || true
+      ${pkgs.xhost}/bin/xhost si:localuser:root >/dev/null 2>&1 || true
     }
 
     case "''${1:-}" in
