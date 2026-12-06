@@ -30,17 +30,6 @@ let
         end
     end
   '';
-
-  hyprCore =
-    pkgs.runCommand "hypr-core"
-      {
-        execs = pkgs.writeText "execs.lua" execsLua;
-      }
-      ''
-        mkdir -p "$out"
-        cp -r ${./files/core}/. "$out/"
-        cp "$execs" "$out/execs.lua"
-      '';
 in
 {
   imports = lib.optionals (builtins.pathExists (./_hosts + "/${hostName}.nix")) [
@@ -53,7 +42,10 @@ in
       force = true;
     };
     "hypr/custom.lua".source = ./files/custom.lua;
-    "hypr/core".source = hyprCore;
+    "hypr/core/env.lua".source = ./files/core/env.lua;
+    "hypr/core/general.lua".source = ./files/core/general.lua;
+    "hypr/core/execs.lua".text = execsLua;
+    "hypr/core/monitors.lua".text = lib.mkDefault (builtins.readFile ./files/core/monitors.lua);
     "hypr/binds".source = ./files/binds;
     "hypr/rules".source = ./files/rules;
     "hypr/theme".source = ./files/theme;
