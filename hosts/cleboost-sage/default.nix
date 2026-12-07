@@ -23,6 +23,7 @@
       blender.enable = true;
       blockbench.enable = true;
       chrome.enable = true;
+      deckcraft.enable = true;
       discord.enable = true;
       media.enable = true;
       qbittorrent.enable = true;
