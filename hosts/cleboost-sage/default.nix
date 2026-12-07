@@ -9,6 +9,9 @@
   networking.hostName = "cleboost-sage";
   networking.firewall.trustedInterfaces = [ "wlp3s0" ];
 
+  # Load amdgpu early so Plymouth renders immediately in initrd
+  boot.initrd.kernelModules = [ "amdgpu" ];
+
   # Aquamarine splits AQ_DRM_DEVICES on ':'. The by-path node contains colons,
   # so Hyprland gets a colon-free symlink to the AMD iGPU only.
   systemd.tmpfiles.rules = [
@@ -18,6 +21,7 @@
   hardware.flipperzero.enable = true;
 
   my = {
+    core.plymouth.enable = true;
     apps = {
       bitwarden.enable = true;
       blender.enable = true;
