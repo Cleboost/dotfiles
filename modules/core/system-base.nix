@@ -43,6 +43,8 @@ _: {
       console.keyMap = "fr";
 
       networking.networkmanager.enable = true;
+      systemd.services.NetworkManager-wait-online.enable = false;
+      systemd.timers.fstrim.timerConfig.OnStartupSec = "5min";
       services.netbird.enable = true;
 
       environment.systemPackages = with pkgs; [
