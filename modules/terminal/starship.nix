@@ -9,9 +9,16 @@ _: {
 
       config = lib.mkIf cfg.enable {
         hm = {
+          programs.fish.functions.starship_transient_prompt_func = ''
+            set_color --bold blue
+            echo -n " "
+            set_color normal
+          '';
+
           programs.starship = {
             enable = true;
             enableFishIntegration = true;
+            enableTransience = true;
             settings = {
               add_newline = false;
               format = "$cmd_duration 󰜥 $directory $git_branch\n$character";
