@@ -76,8 +76,8 @@ _: {
 
               agent = {
                 default_model = {
-                  provider = "IA Cleboost";
-                  model = "nim/moonshotai/kimi-k3.1";
+                  provider = "cleboost-inference";
+                  model = "custom-nim/moonshotai/kimi-k3.1";
                   enable_thinking = false;
                 };
                 commit_message_model = {
