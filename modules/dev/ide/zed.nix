@@ -39,11 +39,10 @@ _: {
                     api_url = "https://ai.cleboost.com/compat";
                     available_models = [
                       {
-                        name = "custom-nim/nvidia/nemotron-3.5-lightning-30b-a3b";
-                        display_name = "Nemotron 3.5 Lightning 30B";
-                        max_tokens = 131072;
-                        max_output_tokens = 32768;
-                        max_completion_tokens = 32768;
+                        name = "custom-nim/nvidia/nemotron-3.5-bolt-e4b";
+                        display_name = "Nemotron 3.5 Bolt E4B";
+                        max_tokens = 65536;
+                        max_output_tokens = 4096;
                         capabilities = {
                           tools = true;
                           images = false;
@@ -82,9 +81,8 @@ _: {
                   enable_thinking = false;
                 };
                 commit_message_model = {
-                  model = "nim/nvidia/nemotron-3.5-lightning-30b-a3b";
+                  model = "nim/meta/llama-3.3-70b-instruct";
                   provider = "IA Cleboost";
-                  enable_thinking = false;
                 };
                 commit_message_instructions = ''
                   Generate a Git commit message following the Conventional Commits specification.
