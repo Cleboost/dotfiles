@@ -35,28 +35,13 @@ _: {
 
               language_models = {
                 openai_compatible = {
-                  "NIM Nvidia" = {
-                    api_url = "https://integrate.api.nvidia.com/v1";
+                  "IA Cleboost" = {
+                    api_url = "https://ai.cleboost.com/compat";
                     available_models = [
                       {
-                        name = "moonshotai/kimi-k3";
-                        display_name = "Kimi K3";
-                        max_tokens = 16384;
-                        max_output_tokens = 32768;
-                        max_completion_tokens = 32768;
-                        capabilities = {
-                          tools = true;
-                          images = true;
-                          parallel_tool_calls = true;
-                          prompt_cache_key = false;
-                          chat_completions = true;
-                          interleaved_reasoning = true;
-                        };
-                      }
-                      {
-                        name = "deepseek-ai/deepseek-v4.1-flash";
-                        display_name = "DeepSeek V4.1 Flash";
-                        max_tokens = 16384;
+                        name = "custom-nim/nvidia/nemotron-3.5-lightning-30b-a3b";
+                        display_name = "Nemotron 3.5 Lightning 30B";
+                        max_tokens = 131072;
                         max_output_tokens = 32768;
                         max_completion_tokens = 32768;
                         capabilities = {
@@ -92,13 +77,13 @@ _: {
 
               agent = {
                 default_model = {
-                  provider = "NIM Nvidia";
-                  model = "moonshotai/kimi-k2.6";
+                  provider = "IA Cleboost";
+                  model = "nim/moonshotai/kimi-k3.1";
                   enable_thinking = false;
                 };
                 commit_message_model = {
-                  model = "deepseek-ai/deepseek-v4.1-flash";
-                  provider = "NIM Nvidia";
+                  model = "nim/nvidia/nemotron-3.5-lightning-30b-a3b";
+                  provider = "IA Cleboost";
                   enable_thinking = false;
                 };
                 commit_message_instructions = ''
@@ -125,38 +110,41 @@ _: {
               };
 
               edit_predictions = {
-                provider = "open_ai_compatible_api";
-                open_ai_compatible_api = {
-                  api_url = "https://integrate.api.nvidia.com/v1/";
-                  model = "deepseek-ai/deepseek-v4.1-flash";
-                };
+                provider = "copilot";
+                # open_ai_compatible_api = {
+                #   api_url = "https://integrate.api.nvidia.com/v1/";
+                #   model = "deepseek-ai/deepseek-v4.1-flash";
+                # };
               };
 
               agent_servers = {
-                kilo = {
-                  type = "registry";
-                  default_config_options = {
-                    model = "kilo/kilo-auto/free";
-                  };
-                };
+                # kilo = {
+                #   type = "registry";
+                #   default_config_options = {
+                #     model = "kilo/kilo-auto/free";
+                #   };
+                # };
                 github-copilot-cli = {
                   type = "registry";
                 };
-                cursor = {
+                antigravity = {
                   type = "registry";
                 };
-                claude-acp = {
-                  type = "registry";
-                  favorite_config_option_values = {
-                    effort = [ "low" ];
-                    model = [ "sonnet" ];
-                  };
-                  default_config_options = {
-                    mode = "bypassPermissions";
-                    effort = "low";
-                    model = "sonnet";
-                  };
-                };
+                # cursor = {
+                #   type = "registry";
+                # };
+                # claude-acp = {
+                #   type = "registry";
+                #   favorite_config_option_values = {
+                #     effort = [ "low" ];
+                #     model = [ "sonnet" ];
+                #   };
+                #   default_config_options = {
+                #     mode = "bypassPermissions";
+                #     effort = "low";
+                #     model = "sonnet";
+                #   };
+                # };
               };
 
               icon_theme = {
