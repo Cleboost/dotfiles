@@ -14,7 +14,7 @@ _: {
 
       config = lib.mkIf cfg.enable {
         hm.home.packages = with pkgs; [
-          jetbrains.idea
+          intellij-idea
           jdk21
           maven
           gradle
