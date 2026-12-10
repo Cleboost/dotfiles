@@ -35,7 +35,7 @@ _: {
 
               language_models = {
                 openai_compatible = {
-                  "IA Cleboost" = {
+                  "cleboost-inference" = {
                     api_url = "https://ai.cleboost.com/compat";
                     available_models = [
                       {
@@ -81,8 +81,8 @@ _: {
                   enable_thinking = false;
                 };
                 commit_message_model = {
-                  model = "nim/meta/llama-3.3-70b-instruct";
-                  provider = "IA Cleboost";
+                  model = "custom-nim/nvidia/nemotron-3.5-bolt-e4b";
+                  provider = "cleboost-inference";
                 };
                 commit_message_instructions = ''
                   Generate a Git commit message following the Conventional Commits specification.
