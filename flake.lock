@@ -27,11 +27,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796676218,
-        "narHash": "sha256-EyuYIgWgkbFl8xgHlIFr/5bZLhodge8AYVWKnc/bGm8=",
+        "lastModified": 1796912355,
+        "narHash": "sha256-wqU68YYaaIq4x24qBe3IrlnOwxrB5DPYrHY2gbDIcWs=",
         "owner": "nix-community",
         "repo": "disko",
-        "rev": "4c5311618475463ea759d4a6f8db95e135e665e4",
+        "rev": "e1bafa5eb173b5449fd61e5cb39ec175418fb15e",
         "type": "github"
       },
       "original": {
@@ -83,11 +83,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796835597,
-        "narHash": "sha256-QEjtNjNSJLE1xN76Gts/QTCJO+tdNsv5U4SQkDbgu10=",
+        "lastModified": 1796927546,
+        "narHash": "sha256-Z1cL+3Nwe/O48l1HKtLvMyHnWLrjW4LLjrIss7BQ2NE=",
         "owner": "jordangarrison",
         "repo": "grok-bot-flake",
-        "rev": "05494e12c40b8d9463082cb806f1959be5886ab4",
+        "rev": "c93101fed631b79ca75922a1762f0b7b7f683552",
         "type": "github"
       },
       "original": {
@@ -174,11 +174,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796827797,
-        "narHash": "sha256-Eox6zT/teWsDQYc7+MM3zpe4cbjls+3ZE/vz16uT9JA=",
+        "lastModified": 1796912008,
+        "narHash": "sha256-H9JtZpkWWjE2MiWTzySZHbEgytiay/io6oCPnd0v+NQ=",
         "owner": "noctalia-dev",
         "repo": "luciole",
-        "rev": "f02755f633944f263e6a03459148739c6f36872f",
+        "rev": "f340211d9660e7f456b5d427e2ae3c5f4ef3e91d",
         "type": "github"
       },
       "original": {
@@ -239,11 +239,11 @@
     },
     "nixpkgs-master": {
       "locked": {
-        "lastModified": 1796844273,
-        "narHash": "sha256-IdUb1+0TYB0Chf/oDfzfrnKL9+Ghl7wIdzOwKKpPagg=",
+        "lastModified": 1796983122,
+        "narHash": "sha256-aqfdM5sejLAL0nvPEz+tUIwFAPt9hvXxVIeut6SJPSs=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "19ba937974e61eecae5c682850ad6c77fc03a5aa",
+        "rev": "b73c48099754285d39f1e5ba73ac76c7dc9974ce",
         "type": "github"
       },
       "original": {
@@ -271,11 +271,11 @@
     },
     "nixpkgs-stable": {
       "locked": {
-        "lastModified": 1796497007,
-        "narHash": "sha256-OLXAYm7X3o5DT6GcQrD/RzZ5EzR1gPrAja/KVTvVoYI=",
+        "lastModified": 1796799557,
+        "narHash": "sha256-rrW2cA6jM5VYd2NOOsqf+MhcY+SbEPWKqzGN5HQ7pIY=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "3c1b4aef12b6d7161428c0a4caf721a9ebc69277",
+        "rev": "1a679097240bd2402722c2ee3340320ee9b770c5",
         "type": "github"
       },
       "original": {
@@ -348,11 +348,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1796827839,
-        "narHash": "sha256-TsVg0wffXpz3zAy1fYXqUxQz8YDI97zxIIcoJWW/QWE=",
+        "lastModified": 1796896929,
+        "narHash": "sha256-2//aNpI49F9AEmmtsXK4rqXPgpgeGzs6xehC7alk2rY=",
         "owner": "noctalia-dev",
         "repo": "noctalia",
-        "rev": "78341335af25431d6c3b7dc587c81d00599d889d",
+        "rev": "7468f8f8bd0100bb4fcc96c2e5e88923ae36d1b9",
         "type": "github"
       },
       "original": {
@@ -367,11 +367,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1796575253,
-        "narHash": "sha256-iGC2C2JmUKnvoFNeX9Wsd6p+sx82vVN4kK+ymfNYetQ=",
+        "lastModified": 1796858081,
+        "narHash": "sha256-/ePxppkxm8wj6U42UBgwggWQjXVKSi901W8KixQKlQg=",
         "owner": "noctalia-dev",
         "repo": "noctalia-greeter",
-        "rev": "0561e79ee702c628e4facb1b510c8b851da4ca4b",
+        "rev": "ae4db8dbcc10662e5f63900b781e77905d3f5e61",
         "type": "github"
       },
       "original": {
@@ -407,11 +407,11 @@
         "nixpkgs": "nixpkgs_5"
       },
       "locked": {
-        "lastModified": 1796839122,
-        "narHash": "sha256-IiOqO8EaZL6ZVm/SPdtVbS27W41fXdp3TQmHXQL2S2U=",
+        "lastModified": 1796942214,
+        "narHash": "sha256-0KaVRUfrKS1G68BEgvIYOuwoepClrJ2kaepxtg0YJko=",
         "owner": "Cleboost",
         "repo": "Rustmius",
-        "rev": "df5102e4126e060972fdfc1e0b0ef5c8470c08dd",
+        "rev": "fca07d6920a009ee61b62f02e3789a7910b43a92",
         "type": "github"
       },
       "original": {
