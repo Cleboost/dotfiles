@@ -52,6 +52,7 @@
       rquickshare.enable = true;
       rustmius.enable = true;
       spotify.enable = true;
+      spotifast.enable = true;
       zapfast.enable = true;
     };
     gaming = {
