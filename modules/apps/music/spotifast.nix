@@ -7,10 +7,10 @@ _: {
       ...
     }:
     let
-      cfg = config.my.apps.spotify;
+      cfg = config.my.apps.spotifast;
     in
     {
-      options.my.apps.spotify.enable = lib.mkEnableOption "Spotifast";
+      options.my.apps.spotifast.enable = lib.mkEnableOption "Spotifast";
 
       config = lib.mkIf cfg.enable {
         hm = {
