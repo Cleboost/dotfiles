@@ -23,6 +23,7 @@ _: {
                 make = true;
                 nix = true;
                 toml = true;
+                vue = true;
               };
 
               languages.Nix = {
