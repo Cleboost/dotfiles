@@ -1,5 +1,5 @@
 # Laptop — hardware and system only.
-{ ... }:
+{ pkgs, ... }:
 
 {
   imports = [
@@ -11,6 +11,24 @@
 
   # Load amdgpu early so Plymouth renders immediately in initrd
   boot.initrd.kernelModules = [ "amdgpu" ];
+
+  # ASUS EC fan control (Noctalia plugin)
+  boot.kernelModules = [ "ec_sys" ];
+  boot.extraModprobeConfig = "options ec_sys write_support=1";
+  environment.systemPackages = [
+    (pkgs.callPackage ../../pkgs/asus-fan-control-ec.nix { })
+  ];
+  security.sudo.extraRules = [
+    {
+      users = [ "cleboost" ];
+      commands = [
+        {
+          command = "/run/current-system/sw/bin/asus-fan-control-ec";
+          options = [ "NOPASSWD" ];
+        }
+      ];
+    }
+  ];
 
   # Aquamarine splits AQ_DRM_DEVICES on ':'. The by-path node contains colons,
   # so Hyprland gets a colon-free symlink to the AMD iGPU only.
