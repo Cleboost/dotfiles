@@ -23,6 +23,7 @@ let
     pcall(require, "autostart.discord")
     pcall(require, "autostart.spotify")
     pcall(require, "autostart.spotifast")
+    pcall(require, "autostart.steam")
 
     local ok, groups = pcall(require, "autostart._groups")
     if ok and type(groups) == "table" then
