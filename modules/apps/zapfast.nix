@@ -64,7 +64,7 @@ _: {
           };
         };
 
-        hm.wayland.windowManager.hyprland.settings.exec-once = [
+        my.desktop.hyprland.autostart = [
           "${lib.getExe config.hm.programs.zapfast.package} --start-hidden"
         ];
       };
