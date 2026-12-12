@@ -15,13 +15,13 @@ _: {
       config = lib.mkIf cfg.enable {
         hm = {
           home.packages = [ pkgs.spotify ];
-          xdg.configFile."hypr/autostart/spotify.lua" = lib.mkIf config.my.desktop.hyprland.enable {
-            text = ''
-              hl.on("hyprland.start", function()
-                  hl.exec_cmd("spotify")
-              end)
-            '';
-          };
+          # xdg.configFile."hypr/autostart/spotify.lua" = lib.mkIf config.my.desktop.hyprland.enable {
+          #   text = ''
+          #     hl.on("hyprland.start", function()
+          #         hl.exec_cmd("spotify")
+          #     end)
+          #   '';
+          # };
         };
       };
     };
