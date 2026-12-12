@@ -44,8 +44,8 @@ _: {
             '';
           };
 
-          xdg.configFile."kitty/search.py".source = ./kitty/search.py;
-          xdg.configFile."kitty/scroll_mark.py".source = ./kitty/scroll_mark.py;
+          xdg.configFile."kitty/search.py".source = ./search.py;
+          xdg.configFile."kitty/scroll_mark.py".source = ./scroll_mark.py;
         };
       };
     };
