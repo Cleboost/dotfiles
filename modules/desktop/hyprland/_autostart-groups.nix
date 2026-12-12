@@ -4,8 +4,6 @@
 let
   autostartGroups = [
     "base-apps"
-    "social"
-    "gaming"
   ];
   enabled = lib.filter (g: lib.elem g config.cleboost.groups) autostartGroups;
 in
