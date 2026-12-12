@@ -51,7 +51,7 @@
       qbittorrent.enable = true;
       rquickshare.enable = true;
       rustmius.enable = true;
-      spotify.enable = true;
+      spotify.enable = false;
       spotifast.enable = true;
       zapfast.enable = true;
     };
