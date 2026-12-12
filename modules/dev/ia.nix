@@ -28,7 +28,7 @@
           in
           {
             home.packages = with pkgs; [
-              (callPackage ../../../pkgs/antigravity-cli.nix { inherit antigravity-cli; })
+              (callPackage ../../pkgs/antigravity-cli.nix { inherit antigravity-cli; })
               pkgsMaster.antigravity-hub
             ];
 
