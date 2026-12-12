@@ -13,6 +13,7 @@ _: {
       options.my.apps.rquickshare.enable = lib.mkEnableOption "rquickshare";
 
       config = lib.mkIf cfg.enable {
+        my.desktop.hyprland.autostart = [ "rquickshare" ];
         hm = {
           home.packages = [ pkgs.rquickshare ];
 
