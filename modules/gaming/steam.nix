@@ -54,15 +54,7 @@ _: {
           });
         };
 
-        hm = {
-          xdg.configFile."hypr/autostart/steam.lua" = lib.mkIf config.my.desktop.hyprland.enable {
-            text = ''
-              hl.on("hyprland.start", function()
-                  hl.exec_cmd("steam -silent")
-              end)
-            '';
-          };
-        };
+        my.desktop.hyprland.autostart = [ "steam -silent" ];
       };
     };
 }

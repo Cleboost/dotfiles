@@ -13,15 +13,9 @@ _: {
       options.my.apps.spotifast.enable = lib.mkEnableOption "Spotifast";
 
       config = lib.mkIf cfg.enable {
+        my.desktop.hyprland.autostart = [ "spotifast" ];
         hm = {
           home.packages = [ pkgs.spotifast ];
-          xdg.configFile."hypr/autostart/spotifast.lua" = lib.mkIf config.my.desktop.hyprland.enable {
-            text = ''
-              hl.on("hyprland.start", function()
-                  hl.exec_cmd("spotifast")
-              end)
-            '';
-          };
         };
       };
     };

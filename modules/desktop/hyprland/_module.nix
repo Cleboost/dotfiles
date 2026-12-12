@@ -3,11 +3,15 @@
   lib,
   pkgs,
   hostName,
+  osConfig,
   ...
 }:
 
 let
   manageWorkspacesLine = "";
+  autostartLines = lib.concatMapStringsSep "\n" (
+    cmd: "        hl.exec_cmd(${builtins.toJSON cmd})"
+  ) osConfig.my.desktop.hyprland.autostart;
 
   execsLua = ''
     hl.on("hyprland.start", function()
@@ -18,12 +22,8 @@ let
         hl.exec_cmd("hyprctl dispatch 'hl.dsp.submap(\"global\")'")
         hl.exec_cmd("systemctl --user start localsearch-3.service")
     ${manageWorkspacesLine}
+    ${autostartLines}
     end)
-
-    pcall(require, "autostart.discord")
-    pcall(require, "autostart.spotify")
-    pcall(require, "autostart.spotifast")
-    pcall(require, "autostart.steam")
 
     local ok, groups = pcall(require, "autostart._groups")
     if ok and type(groups) == "table" then

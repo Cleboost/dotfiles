@@ -23,15 +23,8 @@ _: {
             "x-scheme-handler/about" = "google-chrome.desktop";
             "x-scheme-handler/unknown" = "google-chrome.desktop";
           };
-
-          xdg.configFile."hypr/autostart/chrome.lua" = lib.mkIf config.my.desktop.hyprland.enable {
-            text = ''
-              hl.on("hyprland.start", function()
-                  hl.exec_cmd("[workspace 1 silent] google-chrome-stable")
-              end)
-            '';
-          };
         };
+        my.desktop.hyprland.autostart = [ "[workspace 1 silent] google-chrome-stable" ];
       };
     };
 }
