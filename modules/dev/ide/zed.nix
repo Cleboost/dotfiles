@@ -40,10 +40,10 @@ _: {
                     api_url = "https://ai.cleboost.com/compat";
                     available_models = [
                       {
-                        name = "custom-nim/nvidia/nemotron-3.5-bolt-e4b";
-                        display_name = "Nemotron 3.5 Bolt E4B";
-                        max_tokens = 65536;
-                        max_output_tokens = 4096;
+                        name = "dynamic/commit";
+                        display_name = "Commit AI";
+                        max_tokens = 131072;
+                        max_output_tokens = 8192;
                         capabilities = {
                           tools = true;
                           images = false;
@@ -82,7 +82,7 @@ _: {
                   enable_thinking = false;
                 };
                 commit_message_model = {
-                  model = "custom-nim/nvidia/nemotron-3.5-bolt-e4b";
+                  model = "dynamic/commit";
                   provider = "cleboost-inference";
                 };
                 commit_message_instructions = ''
