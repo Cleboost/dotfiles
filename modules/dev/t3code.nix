@@ -26,12 +26,17 @@ _: {
         };
       } cfg.settings;
 
+      mergedClientSettings = lib.recursiveUpdate {
+        notificationMode = "notifications";
+        inAppNotificationsEnabled = true;
+      } cfg.clientSettings;
+
       mergedDesktopSettings = lib.recursiveUpdate (lib.optionalAttrs cfg.networkAccessible {
         serverExposureMode = "network-accessible";
       }) cfg.desktopSettings;
 
       settingsFile = jsonFormat.generate "t3code-settings.json" mergedSettings;
-      clientSettingsFile = jsonFormat.generate "t3code-client-settings.json" cfg.clientSettings;
+      clientSettingsFile = jsonFormat.generate "t3code-client-settings.json" mergedClientSettings;
       desktopSettingsFile = jsonFormat.generate "t3code-desktop-settings.json" mergedDesktopSettings;
     in
     {
@@ -59,7 +64,7 @@ _: {
         clientSettings = lib.mkOption {
           type = jsonFormat.type;
           default = { };
-          description = "Settings merged into ~/.t3/userdata/client-settings.json.";
+          description = "Extra settings merged into ~/.t3/userdata/client-settings.json.";
         };
 
         desktopSettings = lib.mkOption {
@@ -96,7 +101,7 @@ _: {
               }
 
               $DRY_RUN_CMD merge_t3_json "$t3_dir/settings.json" "${settingsFile}"
-              ${lib.optionalString (cfg.clientSettings != { }) ''
+              ${lib.optionalString (mergedClientSettings != { }) ''
                 $DRY_RUN_CMD merge_t3_json "$t3_dir/client-settings.json" "${clientSettingsFile}"
               ''}
               ${lib.optionalString (mergedDesktopSettings != { }) ''
