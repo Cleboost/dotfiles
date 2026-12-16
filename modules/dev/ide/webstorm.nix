@@ -13,7 +13,7 @@ _: {
       options.my.dev.ide.webstorm.enable = lib.mkEnableOption "JetBrains WebStorm";
 
       config = lib.mkIf cfg.enable {
-        hm.home.packages = [ pkgs.jetbrains.webstorm ];
+        hm.home.packages = [ pkgs.webstorm ];
       };
     };
 }
