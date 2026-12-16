@@ -24,6 +24,7 @@ _: {
                 nix = true;
                 toml = true;
                 vue = true;
+                dockerfile = true;
               };
 
               languages.Nix = {
