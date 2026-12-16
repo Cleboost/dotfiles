@@ -84,6 +84,7 @@ _: {
                 commit_message_model = {
                   model = "dynamic/commit";
                   provider = "cleboost-inference";
+                  enable_thinking = false;
                 };
                 commit_message_instructions = ''
                   Generate a Git commit message following the Conventional Commits specification.
