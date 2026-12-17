@@ -22,13 +22,6 @@ let
     ${manageWorkspacesLine}
     ${autostartLines}
     end)
-
-    local ok, groups = pcall(require, "autostart._groups")
-    if ok and type(groups) == "table" then
-        for _, group in ipairs(groups) do
-            pcall(require, "autostart." .. group)
-        end
-    end
   '';
 in
 {

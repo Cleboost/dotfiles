@@ -9,12 +9,14 @@
   networking.hostName = "cleboost-sage";
   networking.firewall.trustedInterfaces = [ "wlp3s0" ];
 
-  # Load amdgpu early so Plymouth renders immediately in initrd
-  boot.initrd.kernelModules = [ "amdgpu" ];
+  boot = {
+    # Load amdgpu early so Plymouth renders immediately in initrd
+    initrd.kernelModules = [ "amdgpu" ];
 
-  # ASUS EC fan control (Noctalia plugin)
-  boot.kernelModules = [ "ec_sys" ];
-  boot.extraModprobeConfig = "options ec_sys write_support=1";
+    # ASUS EC fan control (Noctalia plugin)
+    kernelModules = [ "ec_sys" ];
+    extraModprobeConfig = "options ec_sys write_support=1";
+  };
   environment.systemPackages = [
     (pkgs.callPackage ../../pkgs/asus-fan-control-ec.nix { })
   ];

@@ -1,111 +1,64 @@
 # cleboost's NixOS dotfiles
 
-One repo, three folders. Desktops/laptops on **nixos-unstable**, production VPS on **nixos-26.05**.
+NixOS & Home Manager configuration built with **flake-parts** and **import-tree** on **nixos-unstable**.
 
 | Host | Channel | Role |
 | --- | --- | --- |
-| **cleboost-sage** | unstable | Laptop (AMD + NVIDIA PRIME, ASUS fans, Flipper, …) |
+| **cleboost-sage** | unstable | Laptop (AMD + NVIDIA PRIME, ASUS EC fans, Flipper Zero, …) |
 | **cleboost-brain** | unstable | Desktop (Ryzen 5950X, Titan X Pascal) |
 
 ## Layout
 
 ```
-flake.nix                 # machines + flake outputs (required by Nix)
-hosts/<hostname>/         # per-machine hardware and system config
-home/                     # apps, groups, configs, per-machine variants
-system/                   # shared NixOS: boot, network, services, drivers
+flake.nix                 # flake inputs, desktop hosts & package outputs
+hosts/<hostname>/         # per-machine hardware, storage & my.* toggles
+modules/                  # dendritic NixOS + Home Manager modules (auto-imported via import-tree)
+pkgs/                     # custom packages & out-of-tree drivers (aic8800, rakazo, …)
+assets/                   # wallpapers & scripts
 ```
 
-### `hosts/` — hardware & system
+### `hosts/` — hardware & machine toggles
+
+Each machine enables features through `my.*` options in `hosts/<hostname>/default.nix`:
 
 ```
 hosts/cleboost-brain/
-  default.nix               # drivers, kernel, network, hostname
+  default.nix               # my.* toggles, firewall, hostname
   hardware-configuration.nix
-  storage.nix               # extra drives (brain)
-  ugreen-wifi.nix           # Wi-Fi dongle (brain)
+  storage.nix               # extra drives (/mnt/games, /mnt/data)
+  ugreen-wifi.nix           # UGREEN Wi-Fi dongle (aic8800)
+
+hosts/cleboost-sage/
+  default.nix               # my.* toggles, AMD/NVIDIA PRIME, ASUS EC fans, Flipper
+  hardware-configuration.nix
 ```
 
-**App groups** (`cleboost.groups`) live in `home/hosts/<hostname>/groups.nix` and are imported by the NixOS host.
+### `modules/` — NixOS + Home Manager modules
 
-### `home/` — your main workspace
-
-```
-home/
-  default.nix               # Home Manager entry point
-  groups/                   # one .nix per group (packages + config link)
-  config/                   # app configs (hyprland, noctalia, kitty, …)
-  hosts/<hostname>/         # HM variants + groups
-  pkgs/                     # custom packages (pdfcraft, codex, …)
-  assets/wallpapers/
-```
-
-### `system/` — shared NixOS
-
-```
-system/
-  default.nix               # boot, locale, nh, earlyoom, …
-  server/                   # headless variant (VPS)
-  options.nix               # cleboost.groups, cleboost.hypr, …
-  services/                 # docker, gaming, noctalia, keyring
-  drivers/                  # nvidia, amdgpu, intel, asus, vm
-  pkgs/                     # out-of-tree drivers (aic8800, …)
-```
-
-## Package groups (`cleboost.groups`)
-
-Defined in `home/hosts/<hostname>/groups.nix`. The same active list:
-
-| Layer | Path |
-| --- | --- |
-| Packages + config link | `home/groups/<group>.nix` |
-| NixOS (Steam, GameMode) | `system/services/gaming.nix` if `gaming` |
-
-| Group | Packages | Config (examples) |
+| Directory | Namespace | Scope |
 | --- | --- | --- |
-| `base-shell` | Wayland CLI tools | — |
-| `base-apps` | Chrome, Nautilus, Bitwarden, … | MIME, Nautilus, Hypr autostart |
-| `dev` | IDEs, SDKs | Zed |
-| `ia` | Cursor, Claude, Codex, Rakazo, … | Antigravity CLI seed |
-| `gui` | Obsidian, RustDesk, scrcpy | — |
-| `social` | Telegram, Zapfast, Discord | Zapfast settings |
-| `media` | mpv, qBittorrent, Lollypop | MIME, qBittorrent theme |
-| `other` | Blockbench, Blender | — |
-| `gaming` | MangoHud, launchers | BeamNG cheat menu, Hypr rules |
-
-**Always active**: `home/config/` (shell, Hyprland, Kitty, theme, Noctalia, WirePlumber).
-
-MIME: `xdg.mimeApps.enable` in `home/groups/module.nix`.
+| `modules/core/` | `my.core.*` | Nix settings, `nh`, base system, kernel, fonts, Plymouth |
+| `modules/apps/` | `my.apps.*` | Chrome, Bitwarden, Discord/Vesktop, qBittorrent, ZapFast, Spotifast, media, 3D |
+| `modules/desktop/` | `my.desktop.*` | Hyprland (Lua), Noctalia + greeter, Luciole, keyring, theme, WirePlumber, session |
+| `modules/dev/` | `my.dev.*` | AI tools, IDEs (Zed, JetBrains, Godot, KiCad, Termius), Rust, JS, PlatformIO, T3 Code |
+| `modules/gaming/` | `my.gaming.*` | Steam, Gamemode, Ananicy, MangoHud, gaming tools |
+| `modules/hardware/` | `my.hardware.*` | AMD CPU, NVIDIA desktop/hybrid, Keychron |
+| `modules/terminal/` | `my.terminal.*` | Kitty, Fish, Starship, Fastfetch, CLI tools |
+| `modules/{docker,ssh}.nix` | `my.services.*` | Docker, OpenSSH |
 
 New paths must be **git-tracked** before `nix build` / `nh os switch`.
-
-## Where to change things
-
-| Goal | Where |
-| --- | --- |
-| Packages in a group | `home/groups/<group>.nix` |
-| App config | `home/config/<app>/` |
-| Enable groups on a machine | `home/hosts/<hostname>/groups.nix` |
-| Hardware, drivers, kernel | `hosts/<hostname>/default.nix` |
-| Per-machine HM packages | `home/hosts/<hostname>/home.nix` |
-| Per-machine Hyprland / Noctalia | `home/config/hyprland/hosts/`, `home/config/noctalia/hosts/` |
-| Shared system | `system/` |
-| Drivers | `system/drivers/` |
-
-## cleboost-brain vs cleboost-sage
-
-**Brain** (tower): `cleboost.hypr.dynamicWorkspaces = false`, Titan X on `legacy_580`, `nvidia-gaming` game boost (100% fan toggle + 300 W PL), `/mnt/games` and `/mnt/data` drives via `storage.nix`, UGREEN Wi-Fi via `ugreen-wifi.nix`.
-
-**Sage** (laptop): NVIDIA PRIME, ASUS fans, Flipper Zero, `cleboost.gaming.gpuDevice = 1`.
-
-Noctalia, fonts, icons and wallpapers. Unlike the laptop configuration, the brain bar layout is in `home/config/noctalia/hosts/cleboost-brain.nix`.
 
 ## Commands
 
 ```bash
 # Switch (from repo)
-sudo nh os switch .
+nh os switch
 
 # Dry-run
 nix build .#nixosConfigurations.cleboost-brain.config.system.build.toplevel --dry-run
+
+# Lint & format checks (CI)
+find . -name '*.nix' -not -name 'hardware-configuration.nix' -print0 | xargs -0 nix run .#formatter.x86_64-linux -- --check
+nix shell nixpkgs#deadnix -c deadnix --fail --no-lambda-arg --no-lambda-pattern-names .
+nix shell nixpkgs#statix -c statix check .
 ```

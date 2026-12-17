@@ -8,7 +8,6 @@ package.path = table.concat({
 }, ";")
 
 -- ── Core ──────────────────────────────────────────────────────────────────────
-pcall(require, "gpu-env")
 require("core.env")
 require("core.general")
 require("core.monitors")

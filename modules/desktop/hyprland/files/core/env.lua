@@ -18,5 +18,3 @@ hl.env("XCURSOR_THEME", "cleboost-cursor")
 hl.env("XCURSOR_SIZE", "18")
 hl.env("HYPRCURSOR_THEME", "cleboost-cursor")
 hl.env("HYPRCURSOR_SIZE", "18")
-
--- NVIDIA GPU vars: hosts/<hostname>/gpu-env.nix → hypr/gpu-env.lua

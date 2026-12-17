@@ -91,7 +91,6 @@ _: {
               };
               interactiveShellInit = ''
                 set -g fish_greeting
-                set -gx SSH_AUTH_SOCK "$HOME/.bitwarden-ssh-agent.sock"
                 fastfetch-random
               '';
             };

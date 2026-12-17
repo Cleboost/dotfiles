@@ -4,7 +4,6 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-master.url = "github:nixos/nixpkgs/master";
-    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";
 
@@ -13,24 +12,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    home-manager-stable = {
-      url = "github:nix-community/home-manager/release-26.05";
-      inputs.nixpkgs.follows = "nixpkgs-stable";
-    };
-
     hm-pr-zapfast = {
       url = "github:nix-community/home-manager/pull/10178/head";
       flake = false;
-    };
-
-    nix-dokploy = {
-      url = "github:el-kurto/nix-dokploy";
-      inputs.nixpkgs.follows = "nixpkgs-stable";
-    };
-
-    disko = {
-      url = "github:nix-community/disko";
-      inputs.nixpkgs.follows = "nixpkgs-stable";
     };
 
     noctalia = {
@@ -45,20 +29,6 @@
       url = "github:noctalia-dev/luciole/cachix";
     };
 
-    grok-bot = {
-      url = "github:jordangarrison/grok-bot-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    claude-desktop = {
-      url = "github:GoByeBye/claude-desktop-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    nixpkgs-rustdesk-pr = {
-      url = "github:telometto/nixpkgs/86fb8aca9dcd694480c58b087dc73f8b1ed5d38b";
-    };
-
     rustmius = {
       url = "github:Cleboost/Rustmius/cachix";
     };
@@ -66,16 +36,11 @@
 
   outputs =
     {
-      self,
       nixpkgs,
-      nixpkgs-stable,
       home-manager,
-      home-manager-stable,
       flake-parts,
       import-tree,
       noctalia,
-      noctalia-greeter,
-      luciole,
       ...
     }@inputs:
     flake-parts.lib.mkFlake { inherit inputs; } (

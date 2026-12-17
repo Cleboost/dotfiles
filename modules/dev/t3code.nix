@@ -56,19 +56,19 @@ _: {
         };
 
         settings = lib.mkOption {
-          type = jsonFormat.type;
+          inherit (jsonFormat) type;
           default = { };
           description = "Extra settings merged into ~/.t3/userdata/settings.json.";
         };
 
         clientSettings = lib.mkOption {
-          type = jsonFormat.type;
+          inherit (jsonFormat) type;
           default = { };
           description = "Extra settings merged into ~/.t3/userdata/client-settings.json.";
         };
 
         desktopSettings = lib.mkOption {
-          type = jsonFormat.type;
+          inherit (jsonFormat) type;
           default = { };
           description = "Extra settings merged into ~/.t3/userdata/desktop-settings.json.";
         };
