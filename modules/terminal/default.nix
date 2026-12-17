@@ -20,6 +20,7 @@ _: {
           home = {
             packages = with pkgs; [
               fastfetch
+              glow
             ];
 
             file = {
