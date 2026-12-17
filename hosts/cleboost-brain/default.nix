@@ -30,6 +30,7 @@
       deckcraft.enable = true;
       discord.enable = true;
       media.enable = true;
+      openscad.enable = true;
       qbittorrent.enable = true;
       rquickshare.enable = true;
       rustmius.enable = true;
