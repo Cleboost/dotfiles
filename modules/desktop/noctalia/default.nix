@@ -3,6 +3,7 @@ _: {
     {
       config,
       lib,
+      pkgs,
       username,
       ...
     }:
@@ -30,6 +31,10 @@ _: {
           enable = true;
           recommendedServices.enable = true;
         };
+
+        environment.systemPackages = [
+          pkgs.gpu-screen-recorder
+        ];
 
         services.displayManager.noctalia-greeter = {
           enable = true;
