@@ -391,7 +391,9 @@ _: {
                 plugin_settings = {
                   "noctalia/screen_recorder" = {
                     frame_rate = 144;
+                    video_bitrate_mode = "vbr";
                     video_codec = "h264";
+                    video_quality = "ultra";
                     video_source = "focused";
                   };
                 };
