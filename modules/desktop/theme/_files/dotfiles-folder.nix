@@ -15,7 +15,7 @@ in
   home.activation.dotfilesNautilusFolderIcon = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     legacy_icon="${config.home.homeDirectory}/.local/share/icons/dotfiles-folder.svg"
     thumb_cache="${config.xdg.cacheHome}/thumbnails"
-    if [ -d "${dotfilesDir}" ] && [ -e "${iconFile}" ]; then
+    if [ -n "''${DBUS_SESSION_BUS_ADDRESS:-}" ] && [ -d "${dotfilesDir}" ] && [ -e "${iconFile}" ]; then
       $DRY_RUN_CMD rm -f "$legacy_icon"
       $DRY_RUN_CMD ${pkgs.glib}/bin/gio set -t unset "${dotfilesDir}" metadata::custom-icon-name || true
       $DRY_RUN_CMD ${pkgs.glib}/bin/gio set -t unset "${dotfilesDir}" metadata::custom-icon || true

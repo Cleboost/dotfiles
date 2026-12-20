@@ -14,7 +14,7 @@ in
 
   home.activation.codeNautilusFolderIcon = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     thumb_cache="${config.xdg.cacheHome}/thumbnails"
-    if [ -d "${codeDir}" ] && [ -e "${iconFile}" ]; then
+    if [ -n "''${DBUS_SESSION_BUS_ADDRESS:-}" ] && [ -d "${codeDir}" ] && [ -e "${iconFile}" ]; then
       $DRY_RUN_CMD ${pkgs.glib}/bin/gio set -t unset "${codeDir}" metadata::custom-icon-name || true
       $DRY_RUN_CMD ${pkgs.glib}/bin/gio set -t unset "${codeDir}" metadata::custom-icon || true
       $DRY_RUN_CMD ${pkgs.glib}/bin/gio set -t string "${codeDir}" metadata::custom-icon "file://${iconFile}" || true
