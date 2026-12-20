@@ -58,6 +58,12 @@ disable_while_typing = true
 click_method = "clickfinger"
 scroll_factor = 0.7
 
+[input.touchpad.gestures.three_finger]
+up = "none"
+down = "none"
+left = "none"
+right = "none"
+
 [input.touchpad.gestures.four_finger]
 left = "workspaces"
 right = "workspaces"

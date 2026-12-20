@@ -7,7 +7,7 @@
 
 # ── Applications ────────────────────────────────────────────────────────────
 "Mod+T" = "spawn /home/cleboost/.config/hypr/scripts/open-terminal.sh"
-"Mod+E" = "spawn nautilus -w"
+"Mod+E" = "spawn luciole"
 "Mod+W" = "spawn google-chrome-stable"
 "Mod+C" = "spawn cursor"
 "Mod+O" = "spawn obsidian"

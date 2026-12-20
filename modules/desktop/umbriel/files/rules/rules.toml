@@ -3,20 +3,18 @@
 # Equivalent to Hyprland's rules/rules.conf & rules/specialwork.conf
 # #######################################################################################
 
-# ── Transparency & blur (paired — blur only visible where opacity < 1) ───────
-# Umbriel docs: blur engine is global, but blur renders only on transparent surfaces.
-# Hyprland tied blur to opacity rules; do NOT opt-in blur on every window.
+# ── Transparency & blur (enabled by default for all windows) ────────────────
 [[window_rule]]
-match.app_id = "^(kitty|org.gnome.Nautilus|[Ss]potify|spotifast|fastpotify|discord|dev.zed.Zed|rustdesk|cursor|claude|dev.noctalia.Noctalia|dev.noctalia.Noctalia.Settings|dev.faetalize.waytator)$"
+match.app_id = ".*"
 opacity = 0.85
 blur = true
 blur_optimized = true
 
+# Opt-out: Chrome
 [[window_rule]]
-match.app_id = "^(firefox)$"
-opacity = 0.95
-blur = true
-blur_optimized = true
+match.app_id = "^(google-chrome)$"
+opacity = 1.0
+blur = false
 
 # ── Terminal (always tiled; avoid float/fullscreen glitches with kitty -1) ───
 [[window_rule]]
@@ -56,21 +54,29 @@ default_floating = false
 # vrr = fullscreen matches Hyprland monitor vrr,1 (not always — menus feel laggy).
 [[window_rule]]
 match.title = ".*[Mm]inecraft.*"
+opacity = 1.0
+blur = false
 tearing = true
 vrr = "fullscreen"
 
 [[window_rule]]
 match.title = ".*[.]exe"
+opacity = 1.0
+blur = false
 tearing = true
 vrr = "fullscreen"
 
 [[window_rule]]
 match.app_id = "^(steam_app.*|cs2)$"
+opacity = 1.0
+blur = false
 tearing = true
 vrr = "fullscreen"
 
 [[window_rule]]
 match.content_type = "game"
+opacity = 1.0
+blur = false
 tearing = true
 vrr = "fullscreen"
 
