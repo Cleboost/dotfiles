@@ -48,7 +48,13 @@ _: {
 
         services.greetd = {
           enable = true;
-          settings.default_session.user = "greeter";
+          settings = {
+            default_session.user = "greeter";
+            initial_session = lib.mkIf config.my.desktop.umbriel.enable {
+              command = "${config.programs.umbriel.package}/bin/start-umbriel";
+              user = username;
+            };
+          };
         };
 
         systemd.services.greetd.serviceConfig.RestartSec = "1s";

@@ -15,6 +15,7 @@ autostart = [
     "systemctl --user restart xdg-desktop-portal-umbriel.service xdg-desktop-portal.service",
     "systemctl --user start nixos-fake-graphical-session.target",
     "noctalia",
+    "sh -c 'for i in $(seq 1 20); do noctalia msg session lock && break; sleep 0.5; done'",
     "systemctl --user start localsearch-3.service",
     "nautilus --gapplication-service",
     "steam -silent",
