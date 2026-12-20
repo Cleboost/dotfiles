@@ -12,6 +12,7 @@
   boot = {
     # Load amdgpu early so Plymouth renders immediately in initrd
     initrd.kernelModules = [ "amdgpu" ];
+    loader.timeout = 1;
 
     # ASUS EC fan control (Noctalia plugin)
     kernelModules = [ "ec_sys" ];
