@@ -35,6 +35,8 @@
 # ── Directional & Page Navigation ───────────────────────────────────────────
 "Ctrl+Mod+Right" = "workspace-next"
 "Ctrl+Mod+Left" = "workspace-previous"
+"Mod+Alt+Right" = "window-move-to-workspace-next"
+"Mod+Alt+Left" = "window-move-to-workspace-previous"
 "Mod+Page_Down" = "workspace-next"
 "Mod+Page_Up" = "workspace-previous"
 
