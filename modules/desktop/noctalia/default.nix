@@ -40,7 +40,8 @@ _: {
           enable = true;
           passwordless-sync-users = [ username ];
           settings = {
-            session.default = "hyprland-uwsm";
+            appearance.password_style = "random";
+            session.default = if config.my.desktop.umbriel.enable then "umbriel" else "hyprland-uwsm";
             keyboard.layout = "fr";
           };
         };
