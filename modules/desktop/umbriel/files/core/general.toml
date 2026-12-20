@@ -32,6 +32,7 @@ gap = 8
 
 [layout.dwindle]
 preserve_split = true
+new_toward_cursor = true
 
 [layout.scrolling]
 center_underfull_strip = true
