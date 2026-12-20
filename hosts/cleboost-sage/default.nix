@@ -8,11 +8,21 @@
 
   networking.hostName = "cleboost-sage";
   networking.firewall.trustedInterfaces = [ "wlp3s0" ];
+  systemd.services.NetworkManager-wait-online.enable = false;
+
+  documentation = {
+    nixos.enable = false;
+    man.cache.enable = false;
+  };
 
   boot = {
     # Load amdgpu early so Plymouth renders immediately in initrd
     initrd.kernelModules = [ "amdgpu" ];
-    loader.timeout = 1;
+    loader = {
+      timeout = 1;
+      systemd-boot.editor = false;
+    };
+    consoleLogLevel = 0;
 
     # ASUS EC fan control (Noctalia plugin)
     kernelModules = [ "ec_sys" ];

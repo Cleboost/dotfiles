@@ -17,13 +17,13 @@ autostart = [
     "noctalia",
     "sh -c 'for i in $(seq 1 20); do noctalia msg session lock && break; sleep 0.5; done'",
     "systemctl --user start localsearch-3.service",
-    "steam -silent",
+    "sh -c 'sleep 3 && steam -silent'",
     "jetbrain-fix",
     "google-chrome-stable",
     "discord",
     "spotifast",
-    "rquickshare",
-    "qbittorrent",
+    "sh -c 'sleep 4 && rquickshare'",
+    "sh -c 'sleep 5 && qbittorrent'",
     "zapfast",
 ]
 
