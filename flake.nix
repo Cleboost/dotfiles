@@ -29,6 +29,10 @@
       url = "github:noctalia-dev/luciole/cachix";
     };
 
+    umbriel = {
+      url = "github:noctalia-dev/umbriel/cachix";
+    };
+
     rustmius = {
       url = "github:Cleboost/Rustmius/cachix";
     };

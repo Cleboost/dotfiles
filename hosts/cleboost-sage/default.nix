@@ -77,6 +77,7 @@
     };
     desktop = {
       hyprland.enable = true;
+      umbriel.enable = true;
       keyring.enable = true;
       luciole.enable = true;
       noctalia = {

@@ -1,0 +1,16 @@
+# #######################################################################################
+#   GLOBAL SCRATCHPADS
+# Equivalent to Hyprland's special:comm and special:music workspaces
+# #######################################################################################
+
+[[scratchpad]]
+name = "comm"
+layout.mode = "dwindle"
+layout.dwindle.preserve_split = true
+layout.struts = { top = 50, bottom = 50, left = 50, right = 50 }
+
+[[scratchpad]]
+name = "music"
+layout.mode = "dwindle"
+layout.dwindle.preserve_split = true
+layout.struts = { top = 50, bottom = 50, left = 50, right = 50 }
