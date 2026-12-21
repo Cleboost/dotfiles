@@ -36,6 +36,8 @@
     rustmius = {
       url = "github:Cleboost/Rustmius/cachix";
     };
+
+    nix-flatpak.url = "github:gmodena/nix-flatpak";
   };
 
   outputs =
@@ -92,6 +94,7 @@
         mkDesktopHost = mkHost {
           extraModules = [
             noctalia.nixosModules.default
+            inputs.nix-flatpak.nixosModules.nix-flatpak
           ];
         };
       in

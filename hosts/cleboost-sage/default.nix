@@ -70,7 +70,9 @@
       zapfast.enable = true;
     };
     gaming = {
+      cordial.enable = true;
       mangohud.enable = true;
+      sober.enable = true;
       steam.enable = true;
       tools.enable = true;
     };
