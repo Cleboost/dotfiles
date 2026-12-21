@@ -70,6 +70,12 @@
       zapfast.enable = true;
     };
     gaming = {
+      beamngCheatMenu = {
+        enable = true;
+        installPaths = [
+          "/mnt/games/SteamLibrary/steamapps/common/BeamNG.drive"
+        ];
+      };
       cordial.enable = true;
       mangohud.enable = true;
       sober.enable = true;
