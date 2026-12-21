@@ -24,7 +24,7 @@ autostart = [
     "spotifast",
     "sh -c 'sleep 4 && rquickshare'",
     "sh -c 'sleep 5 && qbittorrent'",
-    "zapfast",
+    "zapfast --start-hidden",
 ]
 
 # ── Layout ──────────────────────────────────────────────────────────────────
