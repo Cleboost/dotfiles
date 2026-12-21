@@ -45,11 +45,24 @@ _: {
             $DRY_RUN_CMD cp -f "$src" "$dest"
           }
 
+          deploy_dir() {
+            src="$1"
+            dest="$2"
+            if [ -d "$src" ]; then
+              mkdir -p "$dest"
+              for f in "$src"/*.lua; do
+                [ -f "$f" ] || continue
+                deploy_lua "$f" "$dest/$(basename "$f")"
+              done
+            fi
+          }
+
           userBeamNG="${config.hm.home.homeDirectory}/.local/share/BeamNG/BeamNG.drive/current"
           if [ -d "$userBeamNG" ]; then
             mkdir -p "$userBeamNG/scripts"
             $DRY_RUN_CMD ln -sfn "$srcModScript" "$userBeamNG/scripts/modScript.lua"
             deploy_lua "$srcGe" "$userBeamNG/lua/ge/extensions/cheatMenuu.lua"
+            deploy_dir "$menuDir/cheatMenu" "$userBeamNG/lua/ge/extensions/cheatMenu"
             echo "beamng cheat menu: deployed GE lua + modScript → user folder"
           fi
 
@@ -59,6 +72,7 @@ _: {
               continue
             fi
             deploy_lua "$srcGe" "$root/lua/ge/extensions/cheatMenuu.lua"
+            deploy_dir "$menuDir/cheatMenu" "$root/lua/ge/extensions/cheatMenu"
             deploy_lua "$srcVe" "$root/lua/vehicle/extensions/auto/codeCheatMenu.lua"
             if [ -d "$root/scripts" ] || mkdir -p "$root/scripts"; then
               deploy_lua "$srcModScript" "$root/scripts/modScript.lua"

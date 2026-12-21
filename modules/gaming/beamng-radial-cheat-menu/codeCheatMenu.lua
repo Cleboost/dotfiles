@@ -1,5 +1,5 @@
 ﻿-- BeamNG.drive\lua\vehicle\extensions\auto\codeCheatMenu.lua (RADIAL MENU)
-log('W', 'CheatMenu', '========== RADIAL CHEAT MENU = starting... ==========')
+log('D', 'CheatMenu', '========== RADIAL CHEAT MENU = starting... ==========')
 
 local M = {}
 M.dependencies = {"core_quickAccess"}
@@ -5185,17 +5185,17 @@ end
 
 -- ЖИЗНЕННЫЙ ЦИКЛ
 local function onExtensionLoaded()
-  log('W', 'CheatMenu', '========== RADIAL CHEAT MENU = Started setupMessageHook ==========')
+  log('D', 'CheatMenu', '========== RADIAL CHEAT MENU = Started setupMessageHook ==========')
   setupMessageHook()
-  log('W', 'CheatMenu', '========== RADIAL CHEAT MENU = Finished setupMessageHook ==========')
-  log('W', 'CheatMenu', '========== RADIAL CHEAT MENU = Started registerQuickAccessMenu ==========')
+  log('D', 'CheatMenu', '========== RADIAL CHEAT MENU = Finished setupMessageHook ==========')
+  log('D', 'CheatMenu', '========== RADIAL CHEAT MENU = Started registerQuickAccessMenu ==========')
   registerQuickAccessMenu()
-  log('W', 'CheatMenu', '========== RADIAL CHEAT MENU = Finished registerQuickAccessMenu ==========')
-  log('W', 'CheatMenu', '========== RADIAL CHEAT MENU = Started injectStandaloneCarscaler ==========')
+  log('D', 'CheatMenu', '========== RADIAL CHEAT MENU = Finished registerQuickAccessMenu ==========')
+  log('D', 'CheatMenu', '========== RADIAL CHEAT MENU = Started injectStandaloneCarscaler ==========')
   injectStandaloneCarscaler()
-  log('W', 'CheatMenu', '========== RADIAL CHEAT MENU = Finished injectStandaloneCarscaler ==========')
+  log('D', 'CheatMenu', '========== RADIAL CHEAT MENU = Finished injectStandaloneCarscaler ==========')
   needsPowerBaseRefresh = true
-  log('W', 'CheatMenu', '========== RADIAL CHEAT MENU = Final onExtensionLoaded ==========')
+  log('D', 'CheatMenu', '========== RADIAL CHEAT MENU = Final onExtensionLoaded ==========')
   obj:queueGameEngineLua("_G.CheatMenu_NeedsCollapseTrigger = true; extensions.load('cheatMenuu')")
 end
 
@@ -6137,9 +6137,9 @@ M.updateGFX = updateGFX
 M.onBeamBroke = onBeamBroke
 -- mod page: https://www.beamng.com/resources/radial-cheat-menu.37823/
 
-log('W', 'CheatMenu', '========== RADIAL CHEAT MENU = final code ==========')
+log('D', 'CheatMenu', '========== RADIAL CHEAT MENU = final code ==========')
 
-log('W', 'CheatMenu', '========== RADIAL CHEAT MENU = Export GUI Started ==========')
+log('D', 'CheatMenu', '========== RADIAL CHEAT MENU = Export GUI Started ==========')
 
 _G.CheatMenuM = M
 
@@ -8281,6 +8281,6 @@ M.spawnParticles = M.spawnParticles
 M.updateGFX = geSyncUpdateGFX
 
 
-log('W', 'CheatMenu', '========== RADIAL CHEAT MENU = Export GUI final ==========')
+log('D', 'CheatMenu', '========== RADIAL CHEAT MENU = Export GUI final ==========')
 
 return M
