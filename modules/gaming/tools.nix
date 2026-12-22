@@ -11,10 +11,11 @@ _: {
     in
     {
       options.my.gaming.tools.enable =
-        lib.mkEnableOption "Gaming tools (gamescope, prismlauncher, protontricks)";
+        lib.mkEnableOption "Gaming tools (beammp-launcher, gamescope, prismlauncher, protontricks)";
 
       config = lib.mkIf cfg.enable {
         hm.home.packages = with pkgs; [
+          beammp-launcher
           gamescope
           prismlauncher
           protontricks
