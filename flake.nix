@@ -12,11 +12,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    hm-pr-zapfast = {
-      url = "github:nix-community/home-manager/pull/10178/head";
-      flake = false;
-    };
-
     noctalia = {
       url = "github:noctalia-dev/noctalia/cachix";
     };
@@ -83,7 +78,6 @@
                   useUserPackages = true;
                   backupFileExtension = "backup";
                   overwriteBackup = true;
-                  sharedModules = [ "${inputs.hm-pr-zapfast}/modules/programs/zapfast.nix" ];
                   extraSpecialArgs = { inherit inputs hostName username; };
                 };
               }
