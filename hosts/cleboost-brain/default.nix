@@ -47,7 +47,6 @@
     dev = {
       ia.enable = true;
       js.enable = true;
-      platformio.enable = true;
       rust.enable = true;
       t3code.enable = true;
       tools.enable = true;
