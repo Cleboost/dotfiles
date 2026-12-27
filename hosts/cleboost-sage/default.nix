@@ -67,6 +67,7 @@
       rustmius.enable = true;
       spotify.enable = false;
       spotifast.enable = true;
+      termius.enable = true;
       zapfast.enable = true;
     };
     gaming = {
