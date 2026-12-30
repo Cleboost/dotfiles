@@ -34,6 +34,9 @@ _: {
 
         environment.systemPackages = [
           pkgs.gpu-screen-recorder
+          pkgs.mpvpaper
+          pkgs.mpv
+          pkgs.socat
         ];
 
         services.displayManager.noctalia-greeter = {
@@ -385,6 +388,7 @@ _: {
                 plugins = {
                   enabled = [
                     "noctalia/bongocat"
+                    "noctalia/mpvpaper"
                     "noctalia/screen_recorder"
                   ];
                   source = [
@@ -401,6 +405,9 @@ _: {
                   ];
                 };
                 plugin_settings = {
+                  "noctalia/mpvpaper" = {
+                    video_directory = "${home}/Videos/Wallpapers";
+                  };
                   "noctalia/screen_recorder" = {
                     frame_rate = 144;
                     video_bitrate_mode = "vbr";

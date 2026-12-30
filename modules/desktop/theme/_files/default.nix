@@ -15,6 +15,7 @@ in
   home = {
     file = {
       "Pictures/Wallpapers".source = ../../../../assets/wallpapers;
+      "Videos/Wallpapers".source = ../../../../assets/video-wallpapers;
       "Pictures/profile.png".source = ./profile.png;
       "Pictures/banner.png".source = ./banner.png;
       ".local/share/icons/cleboost-cursor" = {
