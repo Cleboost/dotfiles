@@ -29,7 +29,9 @@
           {
             home.packages = with pkgs; [
               antigravity-cli
-              pkgsMaster.antigravity-hub
+              (callPackage ../../pkgs/antigravity-hub.nix {
+                antigravity-hub = pkgsMaster.antigravity-hub;
+              })
             ];
 
             home.activation.antigravityCliSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
